@@ -13,6 +13,8 @@ let search = "";
 let sort = "seen"; // As admin_players takes it: seen, joined, visits, time, renown.
 let offset = 0;
 let version = ""; // The opinions of one version of the game, or of all of them.
+let waiting = 0; // Daily runs set aside that nobody has judged yet.
+let reported = 0; // Names reported that nobody has looked at yet.
 let asked = 0; // Goes up at each search: a late answer to an older one is dropped.
 
 function el(tag, options = {}, ...children) {
@@ -116,6 +118,15 @@ async function enter() {
 	} else {
 		frame();
 		show();
+		// How many runs and names wait is said from the start, whatever the tab.
+		service.call("admin_runs", {}).then((data) => {
+			waiting = data.waiting.length;
+			document.getElementById("runs-tab")?.replaceChildren(runsLabel());
+		}, () => {});
+		service.call("admin_names", {}).then((data) => {
+			reported = data.waiting.length;
+			document.getElementById("names-tab")?.replaceChildren(namesLabel());
+		}, () => {});
 	}
 }
 
@@ -146,15 +157,18 @@ async function secondStep(id) {
 
 let content;
 
+const runsLabel = () => (waiting ? t("Runs ({0})", number(waiting)) : t("Runs"));
+const namesLabel = () => (reported ? t("Names ({0})", number(reported)) : t("Names"));
+
 function frame() {
 	content = el("div");
-	const tab = (key, label) => el("button", { type: "button", "aria-current": place === key ? "page" : "false", onclick: () => {
+	const tab = (key, label) => el("button", { type: "button", id: key + "-tab", "aria-current": place === key ? "page" : "false", onclick: () => {
 		place = key;
 		frame();
 		show();
 	} }, label);
 	main.replaceChildren(
-		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("figures", t("Figures")), tab("opinions", t("Opinions")),
+		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("runs", runsLabel()), tab("names", namesLabel()), tab("figures", t("Figures")), tab("opinions", t("Opinions")),
 			el("button", { type: "button", onclick: async () => {
 				await service.signOut();
 				gate();
@@ -163,7 +177,7 @@ function frame() {
 }
 
 function show() {
-	return { players: showPlayers, figures: showFigures, opinions: showOpinions }[place]();
+	return { players: showPlayers, runs: showRuns, names: showNames, figures: showFigures, opinions: showOpinions }[place]();
 }
 
 // Asks the service, then draws; a refusal takes the place of what was to come.
@@ -271,7 +285,7 @@ async function openPlayer(id, said = "") {
 	});
 	const save = one.save;
 	sheet.replaceChildren(el("div", { class: "sheet" },
-		el("header", {}, el("div", {}, el("h2", {}, one.name || t("No name yet")), one.blocked ? el("span", { class: "tag" }, t("Blocked")) : null, el("p", { class: "small" }, one.email),
+		el("header", {}, el("div", {}, el("h2", {}, one.name || (one.name_removed ? t("Name taken away") : t("No name yet"))), one.blocked ? el("span", { class: "tag" }, t("Blocked")) : null, el("p", { class: "small" }, one.email),
 			el("p", { class: "small" }, t("Version {0}", one.game_version || t("unknown")))), button(t("Close"), () => sheet.close())),
 		good, message, question,
 		el("section", {}, el("h3", {}, t("Activity")),
@@ -279,10 +293,12 @@ async function openPlayer(id, said = "") {
 				[t("Visits"), number(one.visits)], [t("Play time"), duration(one.play_seconds)], [t("Length of a visit"), duration(over(one.play_seconds, one.visits))]]),
 			chart(t("Play time per day"), lastDays(one.days), (of) => of.seconds, minutes)),
 		el("section", {}, el("h3", {}, t("Daily challenge")),
-			list([[t("Renown"), number(one.standing.renown)], [t("Place"), one.standing.place ? number(one.standing.place) : "—"]]),
+			list([[t("Renown"), number(one.standing.renown)], [t("Place"), one.standing.place ? number(one.standing.place) : "—"],
+				...(Number.isInteger(one.standing.league) ? [[t("League"), leagueName(one.standing.league)]] : []),
+				...(one.standing.week ? [[t("Last week played"), t("{0} of {1}", one.standing.week.place, one.standing.week.players)]] : [])]),
 			one.daily.length ? table([t("Day"), [t("Bosses")], [t("Time")], t("Class"), [t("Place")], [t("Points")]], one.daily.map((run) => el("tr", {},
 				el("td", {}, dayName(run.day)), el("td", { class: "number" }, number(run.beaten) + (run.wound ? ` + ${run.wound} %` : "")), el("td", { class: "number" }, clock(run.time_ms)), el("td", {}, names.classes[run.class_id] ?? "—"),
-				el("td", { class: "number" }, run.place ? t("{0} of {1}", run.place, run.players) : t("not over")), el("td", { class: "number" }, run.points ? "+" + run.points : "—")))) : el("p", {}, t("Never played it."))),
+				el("td", { class: "number" }, run.place ? t("{0} of {1}", run.place, run.players) : run.aside ? t("set aside") : t("not over")), el("td", { class: "number" }, run.points ? "+" + run.points : "—")))) : el("p", {}, t("Never played it."))),
 		el("section", {}, el("h3", {}, t("Progress")), save ? [
 			facts(save.summary),
 			el("div", { class: "row" }, el("span", { class: "small" }, t("Saved {0} from {1}", moment(save.saved_at * 1000), save.device || "?")), button(t("Download this save"), download()))] : el("p", {}, t("No online save."))),
@@ -296,6 +312,11 @@ async function openPlayer(id, said = "") {
 			button(t("New password"), () => ask(t("Make a new password? The old one stops working and the player has to sign in again."), async () => {
 				good.textContent = t("Give this password to the player. It is shown only once: {0}", await service.call("admin_new_password", { p_player: id }));
 			})),
+			one.name && "name_removed" in one ? button(t("Take the name away"), () => ask(removal(one.name), async () => {
+				await service.call("admin_name", { p_player: id, p_fine: false });
+				await openPlayer(id, t("Done. The player is told, and chooses another name."));
+				show();
+			})) : null,
 			one.blocked ? button(t("Unblock"), (event) => run(event.target, message, async () => {
 				await service.call("admin_block", { p_player: id, p_blocked: false });
 				await openPlayer(id);
@@ -370,6 +391,109 @@ function chart(title, days, value, kind = things) {
 		el("div", { class: "ends" }, el("span", {}, dayName(days[0].day)), el("span", {}, t("today"))));
 }
 
+// Daily runs ----------------------------------------------------------------------------
+
+const doubts = {
+	old: t("No detail came with it: a version of the game before 0.15.0, or something else than the game."),
+	detail: t("The detail does not tell the same run as the result."),
+	gear: t("Pieces of a rank that this player's save has not reached."),
+	pace: t("Bosses beaten faster than the best pieces of that rank can do."),
+};
+const shortDoubts = { old: t("No detail"), detail: t("Detail"), gear: t("Pieces"), pace: t("Too fast") };
+const bosses = (run) => number(run.beaten) + (run.wound ? ` + ${run.wound} %` : "");
+const runState = (run) => run.aside ? (run.judged_at ? t("Set aside by you") : t("Set aside")) : run.judged_at ? t("Counted by you") : t("Counts");
+
+// Fights only hold the boss's id, without its world.
+const bossNames = Object.fromEntries(Object.entries(names.bosses).map(([key, name]) => [key.split("/")[1], name]));
+
+// "melee_ring_echo_A", or "melee_relic_moon": what the piece is, in words.
+function pieceName(id) {
+	const rest = String(id).split("_").slice(1);
+	const whole = rest.join("_");
+	if (names.lines[whole]) return names.lines[whole];
+	const [slot, line, rank] = rest;
+	return `${names.slots[slot] ?? slot} ${names.lines[line] ?? line} ${rank}`;
+}
+
+function showRuns() {
+	draw("admin_runs", {}, (data) => {
+		waiting = data.waiting.length;
+		document.getElementById("runs-tab").replaceChildren(runsLabel());
+		const lines = (runs, last, say) => table([t("Player"), t("Day"), [t("Bosses")], [t("Time")], t("Class"), [t("Usual best")], last], runs.map((run) => el("tr", { class: "open", onclick: () => openRun(run) },
+			el("td", {}, el("button", { type: "button", class: "link" }, run.name || t("No name yet"))), el("td", {}, dayName(run.day)), el("td", { class: "number strong" }, bosses(run)), el("td", { class: "number" }, clock(run.time_ms)),
+			el("td", {}, names.classes[run.class_id] ?? "—"), el("td", { class: "number" }, run.days ? number(run.usual) : "—"), el("td", {}, say(run)))));
+		content.replaceChildren(
+			el("section", { class: "block" }, el("h2", {}, t("Runs set aside")),
+				el("p", {}, t("A run of the daily challenge that could not have been played as told. It is in no ranking and gives no renown until you say that it counts.")),
+				data.waiting.length ? lines(data.waiting, t("Why"), (run) => shortDoubts[run.doubt] ?? run.doubt) : el("p", { class: "good" }, t("None to look at."))),
+			el("section", { class: "block" }, el("h2", {}, t("The best runs of the week")),
+				el("p", {}, t("They count. Open one that surprises you: a cheat that takes its time is only seen by a human eye.")),
+				data.best.length ? lines(data.best, t("Place"), (run) => run.place ? String(run.place) : t("not over")) : el("p", {}, t("Nothing yet."))),
+			data.judged.length ? el("section", { class: "block" }, el("h2", {}, t("What you decided")), lines(data.judged, t("Decision"), runState)) : "");
+	});
+}
+
+function openRun(one) {
+	const message = alertLine();
+	const judge = (counts) => (event) => run(event.target, message, async () => {
+		await service.call("admin_judge", { p_day: one.day, p_player: one.user_id, p_counts: counts });
+		sheet.close();
+		await showRuns();
+	});
+	const fights = Array.isArray(one.detail?.fights) ? one.detail.fights.filter(Array.isArray) : [];
+	const pieces = Array.isArray(one.detail?.pieces) ? one.detail.pieces : [];
+	sheet.replaceChildren(el("div", { class: "sheet" },
+		el("header", {}, el("div", {}, el("h2", {}, one.name || t("No name yet")), el("p", { class: "small" }, t("Daily challenge of {0}", dayName(one.day)))),
+			el("button", { type: "button", onclick: () => sheet.close() }, t("Close"))),
+		message,
+		one.doubt ? el("p", { class: "ask" }, doubts[one.doubt] ?? one.doubt) : null,
+		list([[t("State"), runState(one)], [t("Bosses"), bosses(one)], [t("Time"), clock(one.time_ms)], [t("Class"), names.classes[one.class_id] ?? "—"],
+			[t("Usual best"), one.days ? t("{0}, over {1} days", number(one.usual), number(one.days)) : t("first day")], [t("Points"), one.points ? "+" + one.points : "—"],
+			[t("Version"), one.game_version || "—"], [t("Received"), moment(one.sent_at)]]),
+		el("div", { class: "row" },
+			one.aside || !one.judged_at ? el("button", { type: "button", class: one.aside ? "main" : "", onclick: judge(true) }, one.aside ? t("It counts") : t("Nothing wrong here")) : null,
+			!one.aside || !one.judged_at ? el("button", { type: "button", class: "danger", onclick: judge(false) }, one.aside ? t("Leave it aside") : t("Set it aside")) : null,
+			el("button", { type: "button", onclick: () => openPlayer(one.user_id) }, t("See the player"))),
+		el("section", {}, el("h3", {}, t("Pieces worn")), el("p", {}, pieces.length ? pieces.map(pieceName).join(" · ") : "—")),
+		el("section", {}, el("h3", {}, t("Fight by fight")), fights.length ? table([["#"], t("Boss"), [t("Time")], [t("Health left")], [t("Hits taken")]], fights.map((fight, index) => el("tr", {},
+			el("td", { class: "number" }, String(index + 1)), el("td", {}, bossNames[fight[0]] ?? String(fight[0])), el("td", { class: "number" }, clock(Number(fight[1]))),
+			el("td", { class: "number" }, `${Number(fight[2])} %`), el("td", { class: "number" }, number(fight[3]))))) : el("p", {}, t("No detail.")))));
+	if (!sheet.open) sheet.showModal();
+}
+
+// Names reported -------------------------------------------------------------------------
+
+const leagueName = (league) => names.leagues[league] ?? String(league);
+const removal = (name) => t("Take “{0}” away? The player has to choose another name, and nobody can have this one again.", name);
+
+function showNames() {
+	draw("admin_names", {}, (data) => {
+		reported = data.waiting.length;
+		document.getElementById("names-tab").replaceChildren(namesLabel());
+		const message = alertLine();
+		const question = el("div", { hidden: true, class: "ask" });
+		const judge = (one, fine) => (event) => run(event.target, message, async () => {
+			await service.call("admin_name", { p_player: one.user_id, p_fine: fine });
+			await showNames();
+		});
+		const ask = (one) => {
+			question.replaceChildren(el("p", {}, removal(one.name)), el("div", { class: "row" },
+				el("button", { type: "button", class: "danger", onclick: judge(one, false) }, t("Yes")), el("button", { type: "button", onclick: () => (question.hidden = true) }, t("No"))));
+			question.hidden = false;
+			question.scrollIntoView({ block: "nearest" });
+		};
+		content.replaceChildren(
+			el("section", { class: "block" }, el("h2", {}, t("Names reported")),
+				el("p", {}, t("Whoever reported a name no longer sees it; the others still do until you decide.")), message, question,
+				data.waiting.length ? table([t("Name"), [t("Reports")], t("First report"), t("League"), ""], data.waiting.map((one) => el("tr", {},
+					el("td", {}, el("button", { type: "button", class: "link", onclick: () => openPlayer(one.user_id) }, one.name)), el("td", { class: "number" }, number(one.reports)),
+					el("td", { title: moment(one.first_at) }, ago(one.first_at)), el("td", {}, leagueName(one.league)),
+					el("td", {}, el("div", { class: "row" }, el("button", { type: "button", onclick: judge(one, true) }, t("It may stay")), el("button", { type: "button", class: "danger", onclick: () => ask(one) }, t("Take it away"))))))) : el("p", { class: "good" }, t("None to look at."))),
+			data.refused.length ? el("section", { class: "block" }, el("h2", {}, t("Names that nobody can have any more")),
+				el("p", {}, data.refused.map((one) => one.name).join(" · "))) : "");
+	});
+}
+
 // Figures ------------------------------------------------------------------------------
 
 function showFigures() {
@@ -401,6 +525,7 @@ function showFigures() {
 				el("td", { class: "number" }, number(one.players)), el("td", { class: "number" }, number(one.victories)), el("td", { class: "number" }, number(one.defeats)),
 				el("td", {}, el("div", { class: "rate" }, el("span", {}, Math.round(one.lost * 100) + " %"), bar(one.lost)))))) : el("p", {}, t("Nothing yet."))),
 			el("section", { class: "block" }, el("h2", {}, t("How far players are")), Object.keys(worlds).length ? table([t("World"), t("Players per highest level")], inOrder(worlds).map((id) => el("tr", {}, el("td", {}, names.worlds[id] ?? id), el("td", {}, columns(worlds[id]))))) : el("p", {}, t("Nothing yet."))),
+			Array.isArray(data.leagues) ? el("section", { class: "block" }, el("h2", {}, t("Players per league")), el("dl", { class: "facts" }, data.leagues.map((count, league) => el("div", {}, el("dt", {}, leagueName(league)), el("dd", {}, number(count)))))) : "",
 			el("section", { class: "block" }, el("h2", {}, t("Versions installed")), el("dl", { class: "facts" }, Object.entries(data.versions).map(([version, count]) => el("div", {}, el("dt", {}, version || t("unknown")), el("dd", {}, number(count)))))),
 			el("p", { class: "small" }, t("Counted from what the phones send: good to balance the game, not a proof.")));
 	});

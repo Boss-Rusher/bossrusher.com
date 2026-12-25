@@ -160,6 +160,8 @@ dialog::backdrop { background: rgb(8 8 10 / .7); }
 .older li { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; border-bottom: 1px solid #262b2c; padding-bottom: .5rem; }
 .older span { margin-right: auto; }
 .ask { display: grid; gap: .7rem; padding: 1rem; border: 1px solid #a85140; border-radius: 10px; background: #221915; }
+td .row { flex-wrap: nowrap; }
+td .row button { white-space: nowrap; }
 td:first-child { min-width: 180px; }
 td.opinion:first-child { min-width: 0; }
 @media (max-width: 560px) { .bar h1 { width: 100%; } }

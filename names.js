@@ -59,7 +59,43 @@ export const NAMES = {
 			"melee": "The Berserker",
 			"midrange": "The Lookout",
 			"ranged": "The Pilgrim"
-		}
+		},
+		"slots": {
+			"weapon": "Weapon",
+			"helmet": "Helmet",
+			"armor": "Armor",
+			"boots": "Boots",
+			"ring": "Ring",
+			"talisman": "Talisman"
+		},
+		"lines": {
+			"pilgrim": "Pilgrim",
+			"offensive": "Offensive",
+			"defensive": "Defensive",
+			"mobile": "Mobile",
+			"vipere": "Viper",
+			"tourbillon": "Whirlwind",
+			"pourfendeur": "Slayer",
+			"echo": "Echo",
+			"intouchable": "Untouchable",
+			"bastion": "Bastion",
+			"cinder_amulet": "Cinder Amulet",
+			"sap_boots": "Sap Boots",
+			"watcher_helm": "Watcher's Helm",
+			"crystal_breaker": "Crystal Breaker",
+			"relic_threshold": "Relic of the Threshold",
+			"relic_moon": "Relic of the Moon",
+			"relic_roots": "Relic of the Roots",
+			"relic_pharaoh": "Relic of the Pharaoh"
+		},
+		"leagues": [
+			"Stone league",
+			"Bronze league",
+			"Silver league",
+			"Gold league",
+			"Obsidian league",
+			"Myth league"
+		]
 	},
 	"fr": {
 		"worlds": {
@@ -120,6 +156,42 @@ export const NAMES = {
 			"melee": "Le Berserker",
 			"midrange": "La Vigie",
 			"ranged": "Le Pèlerin"
-		}
+		},
+		"slots": {
+			"weapon": "Arme",
+			"helmet": "Casque",
+			"armor": "Armure",
+			"boots": "Bottes",
+			"ring": "Anneau",
+			"talisman": "Talisman"
+		},
+		"lines": {
+			"pilgrim": "Pèlerin",
+			"offensive": "Offensif",
+			"defensive": "Défensif",
+			"mobile": "Mobile",
+			"vipere": "Vipère",
+			"tourbillon": "Tourbillon",
+			"pourfendeur": "Pourfendeur",
+			"echo": "Écho",
+			"intouchable": "Intouchable",
+			"bastion": "Bastion",
+			"cinder_amulet": "Amulette de cendre",
+			"sap_boots": "Bottes de sève",
+			"watcher_helm": "Heaume du guetteur",
+			"crystal_breaker": "Brise-cristal",
+			"relic_threshold": "Relique du Seuil",
+			"relic_moon": "Relique de la Lune",
+			"relic_roots": "Relique des Racines",
+			"relic_pharaoh": "Relique du Pharaon"
+		},
+		"leagues": [
+			"Ligue de pierre",
+			"Ligue de bronze",
+			"Ligue d’argent",
+			"Ligue d’or",
+			"Ligue d’obsidienne",
+			"Ligue des mythes"
+		]
 	}
 };
