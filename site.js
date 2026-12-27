@@ -1,4 +1,4 @@
-import { GAME } from "./config.js";
+import { GAME, TESTERS } from "./config.js";
 import { language, t, translatePage } from "./texts.js";
 
 const link = document.getElementById("download");
@@ -9,4 +9,5 @@ if (GAME.file) {
 	const day = new Date(GAME.date + "T12:00:00").toLocaleDateString(language, { day: "numeric", month: "long", year: "numeric" });
 	document.getElementById("about-file").textContent = t("Version {0}, {1}, about {2} MB. Android phones only.", GAME.version, day, GAME.megabytes);
 }
+document.getElementById("testers").hidden = !TESTERS.wanted;
 translatePage();

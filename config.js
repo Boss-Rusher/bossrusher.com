@@ -14,11 +14,15 @@ export const CONTACT = {
 	email: "contact@bossrusher.com",
 };
 
+// Whether testers are wanted for the Play Store version. True: testers.html shows the
+// way in, and the home page leads to it. False: it says that no one is needed.
+export const TESTERS = { wanted: false };
+
 // The copy offered for download. "file" is the full address of the .apk; empty,
 // the page says that it is coming.
 export const GAME = {
-	version: "0.12.0",
-	date: "2026-12-22",
-	megabytes: 339,
-	file: "https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.12.0/Boss_Rusher-0.12.0.apk",
+	version: "0.17.0",
+	date: "2026-12-27",
+	megabytes: 574,
+	file: "https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.17.0/Boss_Rusher-0.17.0.apk",
 };
