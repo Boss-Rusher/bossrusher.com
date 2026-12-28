@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Written by tools/site/build_pages.gd: edit tools/site/templates/, then run it again. -->
+<title>Boss Rusher : jeu de boss rush et action RPG sur Android</title>
+<meta name="description" content="64 boss en 3D et rien entre les deux. Ton héros frappe tout seul ; toi, tu lis le sol et tu esquives. Gratuit sur Android, sans pub, jouable hors ligne.">
+<link rel="canonical" href="https://bossrusher.com/fr/">
+<link rel="alternate" hreflang="en" href="https://bossrusher.com/">
+<link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://bossrusher.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Boss Rusher">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:title" content="Boss Rusher : jeu de boss rush et action RPG sur Android">
+<meta property="og:description" content="64 boss en 3D et rien entre les deux. Ton héros frappe tout seul ; toi, tu lis le sol et tu esquives. Gratuit sur Android, sans pub, jouable hors ligne.">
+<meta property="og:url" content="https://bossrusher.com/fr/">
+<meta property="og:image" content="https://bossrusher.com/media/cards/home-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Boss Rusher">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0908">
+<link rel="icon" href="/images/icon.png">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<link rel="preload" href="/fonts/boss-rusher.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/show.css">
+<link rel="stylesheet" href="/bosses.css">
+<script src="/early.js"></script>
+<script type="module" src="/show.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Boss Rusher","url":"https://bossrusher.com/fr/","description":"64 boss en 3D et rien entre les deux. Ton héros frappe tout seul ; toi, tu lis le sol et tu esquives. Gratuit sur Android, sans pub, jouable hors ligne.","image":"https://bossrusher.com/media/cards/home-fr.jpg","genre":["Boss rush","Action RPG","Hack and slash"],"applicationCategory":"GameApplication","gamePlatform":"Android","operatingSystem":"Android","playMode":"https://schema.org/SinglePlayer","inLanguage":["en","fr"],"softwareVersion":"0.17.0","fileSize":"574 MB","downloadUrl":"https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.17.0/Boss_Rusher-0.17.0.apk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="bar">
+	<a class="mark" href="/fr/"><img src="/images/emblem.png" width="44" height="44" alt=""><span>Boss Rusher</span></a>
+	<nav aria-label="Principal">
+		<a href="/fr/#fight">Le combat</a>
+		<a href="/fr/boss/">Les boss</a>
+		<a href="/fr/#heroes">Les héros</a>
+		<a href="/fr/#questions">Questions</a>
+	</nav>
+	<button class="films" id="films" type="button" hidden data-stop="Arrêter les films" data-start="Lancer les films"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path class="stop" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/><path class="start" d="M6 3.5 16 10 6 16.5z"/></svg></button>
+	<a class="tongue" href="/" hreflang="en" lang="en">English</a>
+	<a class="cta" href="/fr/#install"><span>Télécharger</span></a>
+</header>
+<main id="main">
+<section class="hero">
+	<div class="scene">
+		<picture><source media="(orientation: portrait)" srcset="/media/hero-tall.webp"><img src="/media/hero.webp" width="1600" height="900" alt="Le Souverain du Sanctuaire, sur son trône" fetchpriority="high"></picture>
+		<video data-film muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"><source media="(orientation: portrait)" src="/media/hero-tall.mp4" type="video/mp4"><source src="/media/hero.mp4" type="video/mp4"></video>
+	</div>
+	<canvas class="embers" aria-hidden="true"></canvas>
+	<div class="said">
+		<h1><img src="/media/name.webp" width="1120" height="544" alt="Boss Rusher"><span>Soixante-quatre boss. Rien entre les deux.</span></h1>
+		<p>Un boss rush en 3D sur Android. Ton héros frappe tout seul : toi, tu lis le sol, tu esquives et tu choisis quand y aller.</p>
+		<div class="ways">
+			<a class="cta big" href="#install" data-file="https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.17.0/Boss_Rusher-0.17.0.apk"><span>Télécharger pour Android</span></a>
+			<a class="more" href="#sanctuary">Voir les boss</a>
+		</div>
+		<ul class="facts"><li>Gratuit</li><li>Sans pub</li><li>Jouable hors ligne</li></ul>
+	</div>
+</section>
+
+<section class="fight" id="fight">
+	<h2 class="cut">Le sol te dit tout</h2>
+	<div class="lesson">
+		<div class="stage" aria-hidden="true">
+			<img src="/media/step-1.webp" width="1120" height="630" alt="" loading="lazy">
+			<video class="on" data-step="1" muted loop playsinline preload="none" data-poster="/media/step-1.webp" src="/media/step-1.mp4" tabindex="-1"></video>
+			<video class="" data-step="2" muted loop playsinline preload="none" data-poster="/media/step-2.webp" src="/media/step-2.mp4" tabindex="-1"></video>
+			<video class="" data-step="3" muted loop playsinline preload="none" data-poster="/media/step-3.webp" src="/media/step-3.mp4" tabindex="-1"></video>
+			<video class="" data-step="4" muted loop playsinline preload="none" data-poster="/media/step-4.webp" src="/media/step-4.mp4" tabindex="-1"></video>
+		</div>
+		<ol class="steps">
+			<li data-step="1"><h3>Lis</h3><p>Chaque coup se dessine au sol avant de tomber. Le trait blanc qui le traverse te dit combien de temps il te reste.</p></li>
+			<li data-step="2"><h3>Bouge</h3><p>Il y a toujours une sortie. Parfois, elle est aux pieds du boss, pendant que toute l’arène brûle.</p></li>
+			<li data-step="3"><h3>Vise la faille</h3><p>Toutes les dix secondes, la garde du boss se fissure d’un côté, jamais du tien. Arrive à temps et elle cède.</p></li>
+			<li data-step="4"><h3>Garde la série</h3><p>Ton héros attaque dès qu’une cible est à portée. Tant que rien ne te touche, chaque coup vaut plus cher. Une erreur et tu repars de zéro.</p></li>
+		</ol>
+	</div>
+</section>
+
+<section class="world" id="sanctuary">
+	<div class="head">
+		<h2 class="cut">Les quatre premiers</h2>
+		<p>Le Sanctuaire en ruines ouvre la route. Trois gardiens, puis le Souverain, qui se bat avec les coups des trois.</p>
+	</div>
+	<div class="blades">
+		<a class="blade is-threshold-warden" href="/fr/boss/veilleur-du-seuil/">
+			<img class="place" src="/media/threshold-warden/entrance.webp" width="1280" height="720" alt="" loading="lazy">
+			<video data-hover muted loop playsinline preload="none" src="/media/threshold-warden/entrance.mp4" aria-hidden="true" tabindex="-1"></video>
+			<img class="figure" src="/media/threshold-warden/figure.webp" width="900" height="900" alt="" loading="lazy">
+			<span class="tell"><strong>Le Veilleur du Seuil</strong><span>Dangereux au contact : recule après tes frappes, puis reviens.</span><em>Ses 8 attaques</em></span>
+		</a>
+		<a class="blade is-ash-colossus" href="/fr/boss/colosse-des-cendres/">
+			<img class="place" src="/media/ash-colossus/entrance.webp" width="1280" height="720" alt="" loading="lazy">
+			<video data-hover muted loop playsinline preload="none" src="/media/ash-colossus/entrance.mp4" aria-hidden="true" tabindex="-1"></video>
+			<img class="figure" src="/media/ash-colossus/figure.webp" width="900" height="900" alt="" loading="lazy">
+			<span class="tell"><strong>Le Colosse des Cendres</strong><span>Punit la distance : garde un chemin vers le refuge près du boss.</span><em>Ses 8 attaques</em></span>
+		</a>
+		<a class="blade is-shale-oracle" href="/fr/boss/oracle-de-schiste/">
+			<img class="place" src="/media/shale-oracle/entrance.webp" width="1280" height="720" alt="" loading="lazy">
+			<video data-hover muted loop playsinline preload="none" src="/media/shale-oracle/entrance.mp4" aria-hidden="true" tabindex="-1"></video>
+			<img class="figure" src="/media/shale-oracle/figure.webp" width="900" height="900" alt="" loading="lazy">
+			<span class="tell"><strong>L’Oracle de Schiste</strong><span>Contrôle la mi-distance : alterne contact et recul hors des anneaux.</span><em>Ses 8 attaques</em></span>
+		</a>
+		<a class="blade is-sanctuary-sovereign" href="/fr/boss/souverain-du-sanctuaire/">
+			<img class="place" src="/media/sanctuary-sovereign/entrance.webp" width="1280" height="720" alt="" loading="lazy">
+			<video data-hover muted loop playsinline preload="none" src="/media/sanctuary-sovereign/entrance.mp4" aria-hidden="true" tabindex="-1"></video>
+			<img class="figure" src="/media/sanctuary-sovereign/figure.webp" width="900" height="900" alt="" loading="lazy">
+			<span class="tell"><strong>Le Souverain du Sanctuaire</strong><span>Combine les trois styles. Ultime : rejoins le refuge près du boss.</span><em>Ses 25 attaques</em></span>
+		</a>
+	</div>
+</section>
+
+<section class="wall">
+	<div class="head">
+		<h2 class="cut">Quatre univers, seize mondes, 64 boss</h2>
+		<p>Chacun a son arène, son entrée en scène et son histoire.</p>
+	</div>
+	<div class="torch">
+		<h3>Mythes en ruines</h3>
+		<ul>
+			<li data-world="Sanctuaire en ruines"><a href="/fr/boss/veilleur-du-seuil/"><img src="/media/portraits/training_boss.webp" width="224" height="224" alt="Le Veilleur du Seuil" loading="lazy"></a></li>
+			<li data-world="Sanctuaire en ruines"><a href="/fr/boss/colosse-des-cendres/"><img src="/media/portraits/ash_colossus.webp" width="224" height="224" alt="Le Colosse des Cendres" loading="lazy"></a></li>
+			<li data-world="Sanctuaire en ruines"><a href="/fr/boss/oracle-de-schiste/"><img src="/media/portraits/shale_oracle.webp" width="224" height="224" alt="L’Oracle de Schiste" loading="lazy"></a></li>
+			<li data-world="Sanctuaire en ruines"><a href="/fr/boss/souverain-du-sanctuaire/"><img src="/media/portraits/sanctuary_sovereign.webp" width="224" height="224" alt="Le Souverain du Sanctuaire" loading="lazy"></a></li>
+			<li data-world="Cour du Crépuscule"><img src="/media/portraits/twilight_ninja.webp" width="224" height="224" alt="L’Ombre des Roseaux" loading="lazy"></li>
+			<li data-world="Cour du Crépuscule"><img src="/media/portraits/twilight_duelist.webp" width="224" height="224" alt="La Lame du Dernier Pont" loading="lazy"></li>
+			<li data-world="Cour du Crépuscule"><img src="/media/portraits/twilight_weaver.webp" width="224" height="224" alt="Le Tisseur de Cendres" loading="lazy"></li>
+			<li data-world="Cour du Crépuscule"><img src="/media/portraits/twilight_shogun.webp" width="224" height="224" alt="Le Shogun du Dernier Crépuscule" loading="lazy"></li>
+			<li data-world="La Sylve des Serments"><img src="/media/portraits/forest_guardian.webp" width="224" height="224" alt="Le Gardien des Souches" loading="lazy"></li>
+			<li data-world="La Sylve des Serments"><img src="/media/portraits/forest_weaver.webp" width="224" height="224" alt="La Tisseuse de Ronces" loading="lazy"></li>
+			<li data-world="La Sylve des Serments"><img src="/media/portraits/forest_watcher.webp" width="224" height="224" alt="Le Veilleur des Frondaisons" loading="lazy"></li>
+			<li data-world="La Sylve des Serments"><img src="/media/portraits/forest_stag.webp" width="224" height="224" alt="Le Cerf des Premiers Jours" loading="lazy"></li>
+			<li data-world="La Nécropole du désert"><img src="/media/portraits/desert_scarab.webp" width="224" height="224" alt="Le Scarabée des Tombeaux" loading="lazy"></li>
+			<li data-world="La Nécropole du désert"><img src="/media/portraits/desert_mourner.webp" width="224" height="224" alt="La Pleureuse des Dunes" loading="lazy"></li>
+			<li data-world="La Nécropole du désert"><img src="/media/portraits/desert_falcon.webp" width="224" height="224" alt="Le Faucon de Basalte" loading="lazy"></li>
+			<li data-world="La Nécropole du désert"><img src="/media/portraits/desert_pharaoh.webp" width="224" height="224" alt="Le Pharaon sans Visage" loading="lazy"></li>
+		</ul>
+		<h3>Le Vieux Royaume</h3>
+		<ul>
+			<li data-world="La Citadelle au clair de lune"><img src="/media/portraits/stair_rampart.webp" width="224" height="224" alt="Le Dernier Rempart" loading="lazy"></li>
+			<li data-world="La Citadelle au clair de lune"><img src="/media/portraits/stair_hoard.webp" width="224" height="224" alt="Le Trésor des boucliers" loading="lazy"></li>
+			<li data-world="La Citadelle au clair de lune"><img src="/media/portraits/stair_knight.webp" width="224" height="224" alt="Le Chevalier de la Lune basse" loading="lazy"></li>
+			<li data-world="La Citadelle au clair de lune"><img src="/media/portraits/stair_lady.webp" width="224" height="224" alt="La Dame aux Créneaux" loading="lazy"></li>
+			<li data-world="La Cathédrale de Cire"><img src="/media/portraits/stair_statue.webp" width="224" height="224" alt="La Statue en prière" loading="lazy"></li>
+			<li data-world="La Cathédrale de Cire"><img src="/media/portraits/stair_censer.webp" width="224" height="224" alt="L’Encenseur" loading="lazy"></li>
+			<li data-world="La Cathédrale de Cire"><img src="/media/portraits/stair_wax.webp" width="224" height="224" alt="La Reine de Cire" loading="lazy"></li>
+			<li data-world="La Cathédrale de Cire"><img src="/media/portraits/stair_bell.webp" width="224" height="224" alt="La Grande Cloche" loading="lazy"></li>
+			<li data-world="Le Hameau du Puits"><img src="/media/portraits/stair_sweeper.webp" width="224" height="224" alt="Le Balayeur" loading="lazy"></li>
+			<li data-world="Le Hameau du Puits"><img src="/media/portraits/stair_fisher.webp" width="224" height="224" alt="Le Pêcheur du puits" loading="lazy"></li>
+			<li data-world="Le Hameau du Puits"><img src="/media/portraits/stair_host.webp" width="224" height="224" alt="L’Hôte" loading="lazy"></li>
+			<li data-world="Le Hameau du Puits"><img src="/media/portraits/stair_scarecrow.webp" width="224" height="224" alt="L’Épouvantail" loading="lazy"></li>
+			<li data-world="Le Cimetière des Veilleurs"><img src="/media/portraits/stair_lamps.webp" width="224" height="224" alt="Les Quatre Porte-Lanterne" loading="lazy"></li>
+			<li data-world="Le Cimetière des Veilleurs"><img src="/media/portraits/stair_digger.webp" width="224" height="224" alt="Le Fossoyeur" loading="lazy"></li>
+			<li data-world="Le Cimetière des Veilleurs"><img src="/media/portraits/stair_clerk.webp" width="224" height="224" alt="Le Greffier" loading="lazy"></li>
+			<li data-world="Le Cimetière des Veilleurs"><img src="/media/portraits/stair_coach.webp" width="224" height="224" alt="Le Carrosse noir" loading="lazy"></li>
+		</ul>
+		<h3>La Ville sans sommeil</h3>
+		<ul>
+			<li data-world="La Foire de minuit"><img src="/media/portraits/stair_gambler.webp" width="224" height="224" alt="Le Joueur" loading="lazy"></li>
+			<li data-world="La Foire de minuit"><img src="/media/portraits/stair_tamer.webp" width="224" height="224" alt="Le Dompteur" loading="lazy"></li>
+			<li data-world="La Foire de minuit"><img src="/media/portraits/stair_shadow.webp" width="224" height="224" alt="Le Montreur d’ombres" loading="lazy"></li>
+			<li data-world="La Foire de minuit"><img src="/media/portraits/stair_ringmaster.webp" width="224" height="224" alt="Monsieur Loyal" loading="lazy"></li>
+			<li data-world="Le Conservatoire englouti"><img src="/media/portraits/stair_choir.webp" width="224" height="224" alt="Le Maître de Chœur" loading="lazy"></li>
+			<li data-world="Le Conservatoire englouti"><img src="/media/portraits/stair_tuner.webp" width="224" height="224" alt="L’Accordeur" loading="lazy"></li>
+			<li data-world="Le Conservatoire englouti"><img src="/media/portraits/stair_procession.webp" width="224" height="224" alt="Le Cortège" loading="lazy"></li>
+			<li data-world="Le Conservatoire englouti"><img src="/media/portraits/stair_diva.webp" width="224" height="224" alt="La Diva" loading="lazy"></li>
+			<li data-world="Le Palais du Petit Roi"><img src="/media/portraits/stair_king.webp" width="224" height="224" alt="Le Roi d’un mètre dix" loading="lazy"></li>
+			<li data-world="Le Palais du Petit Roi"><img src="/media/portraits/stair_brothers.webp" width="224" height="224" alt="Les Frères ennemis" loading="lazy"></li>
+			<li data-world="Le Palais du Petit Roi"><img src="/media/portraits/stair_giant.webp" width="224" height="224" alt="Le Géant Tranché" loading="lazy"></li>
+			<li data-world="Le Palais du Petit Roi"><img src="/media/portraits/stair_dowager.webp" width="224" height="224" alt="La Reine mère" loading="lazy"></li>
+			<li data-world="Les Ateliers"><img src="/media/portraits/stair_potter.webp" width="224" height="224" alt="La Potière" loading="lazy"></li>
+			<li data-world="Les Ateliers"><img src="/media/portraits/stair_clockmaker.webp" width="224" height="224" alt="L’Horlogère à rebours" loading="lazy"></li>
+			<li data-world="Les Ateliers"><img src="/media/portraits/stair_weigher.webp" width="224" height="224" alt="La Peseuse" loading="lazy"></li>
+			<li data-world="Les Ateliers"><img src="/media/portraits/stair_automaton.webp" width="224" height="224" alt="Le Grand Automate" loading="lazy"></li>
+		</ul>
+		<h3>Derrière le miroir</h3>
+		<ul>
+			<li data-world="L’Observatoire"><img src="/media/portraits/stair_astrologer.webp" width="224" height="224" alt="L’Astrologue aveugle" loading="lazy"></li>
+			<li data-world="L’Observatoire"><img src="/media/portraits/stair_noon.webp" width="224" height="224" alt="Midi-Minuit" loading="lazy"></li>
+			<li data-world="L’Observatoire"><img src="/media/portraits/stair_tide.webp" width="224" height="224" alt="La Gardienne des marées" loading="lazy"></li>
+			<li data-world="L’Observatoire"><img src="/media/portraits/stair_sun.webp" width="224" height="224" alt="Le Soleil noir" loading="lazy"></li>
+			<li data-world="L’Académie du silence"><img src="/media/portraits/stair_teacher.webp" width="224" height="224" alt="La Maîtresse" loading="lazy"></li>
+			<li data-world="L’Académie du silence"><img src="/media/portraits/stair_surveyor.webp" width="224" height="224" alt="L’Arpenteur" loading="lazy"></li>
+			<li data-world="L’Académie du silence"><img src="/media/portraits/stair_librarian.webp" width="224" height="224" alt="La Bibliothécaire" loading="lazy"></li>
+			<li data-world="L’Académie du silence"><img src="/media/portraits/stair_examiner.webp" width="224" height="224" alt="L’Examinateur" loading="lazy"></li>
+			<li data-world="La Maison des miroirs"><img src="/media/portraits/stair_mirror.webp" width="224" height="224" alt="Celle du Miroir" loading="lazy"></li>
+			<li data-world="La Maison des miroirs"><img src="/media/portraits/stair_twin.webp" width="224" height="224" alt="Le Jumeau" loading="lazy"></li>
+			<li data-world="La Maison des miroirs"><img src="/media/portraits/stair_tailor.webp" width="224" height="224" alt="Le Tailleur de visages" loading="lazy"></li>
+			<li data-world="La Maison des miroirs"><img src="/media/portraits/stair_frame.webp" width="224" height="224" alt="Le Cadre vide" loading="lazy"></li>
+			<li data-world="Le Fond de l’Escalier"><img src="/media/portraits/stair_door.webp" width="224" height="224" alt="La Porte" loading="lazy"></li>
+			<li data-world="Le Fond de l’Escalier"><img src="/media/portraits/stair_bearer.webp" width="224" height="224" alt="Le Porteur de cierges" loading="lazy"></li>
+			<li data-world="Le Fond de l’Escalier"><img src="/media/portraits/stair_echo.webp" width="224" height="224" alt="L’Écho" loading="lazy"></li>
+			<li data-world="Le Fond de l’Escalier"><img src="/media/portraits/stair_woman.webp" width="224" height="224" alt="Celle qui descendit la première" loading="lazy"></li>
+		</ul>
+	</div>
+	<p class="lit" aria-hidden="true"></p>
+</section>
+
+
+<section class="heroes" id="heroes">
+	<div class="head">
+		<h2 class="cut">Jusqu’où oses-tu approcher ?</h2>
+		<p>Trois héros, trois portées. Chaque boss peut être battu avec les trois, et tu changes quand tu veux.</p>
+	</div>
+	<ul class="cast">
+		<li class="reveal hero-melee"><i class="reach" aria-hidden="true"></i><img src="/media/hero-melee.webp" width="800" height="960" alt="" loading="lazy"><h3>Le Berserker</h3><p class="weapon">Épée, 3 mètres</p><p>Aux pieds du boss, là où tout tombe. Les coups les plus rapides des trois.</p></li>
+		<li class="reveal hero-midrange"><i class="reach" aria-hidden="true"></i><img src="/media/hero-midrange.webp" width="800" height="960" alt="" loading="lazy"><h3>La Vigie</h3><p class="weapon">Arbalète, 6 mètres</p><p>Assez loin pour voir venir, assez près pour ne jamais cesser de tirer.</p></li>
+		<li class="reveal hero-ranged"><i class="reach" aria-hidden="true"></i><img src="/media/hero-ranged.webp" width="800" height="960" alt="" loading="lazy"><h3>Le Pèlerin</h3><p class="weapon">Bâton, 10 mètres</p><p>À l’autre bout de l’arène, avec des tirs plus lents et plus lourds.</p></li>
+	</ul>
+</section>
+
+<section class="after">
+	<h2 class="cut">Tous battus ? Reviens.</h2>
+	<div class="reveal">
+		<b>16</b>
+		<h3>Boss Rush</h3>
+		<p>Les seize boss d’un univers à la suite, avec une seule barre de vie. Rien ne te soigne entre deux combats.</p>
+		<p class="strip" aria-hidden="true"><img src="/media/portraits/training_boss.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/ash_colossus.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/shale_oracle.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/sanctuary_sovereign.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/twilight_ninja.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/twilight_duelist.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/twilight_weaver.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/twilight_shogun.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/forest_guardian.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/forest_weaver.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/forest_watcher.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/forest_stag.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/desert_scarab.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/desert_mourner.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/desert_falcon.webp" width="224" height="224" alt="" loading="lazy"><img src="/media/portraits/desert_pharaoh.webp" width="224" height="224" alt="" loading="lazy"></p>
+	</div>
+	<div class="reveal">
+		<b>3</b>
+		<h3>Défi du jour</h3>
+		<p>Une file de boss, la même pour tout le monde, et trois essais dans la journée. Avec un compte, tu montes dans six ligues, semaine après semaine.</p>
+	</div>
+	<div class="reveal">
+		<b>12</b>
+		<h3>Niveaux</h3>
+		<p>À chaque niveau, un boss gagne quelque chose à lui : un nouveau coup, une horloge qui tourne, un dernier acte quand il va tomber.</p>
+	</div>
+	<div class="reveal">
+		<b>6</b>
+		<h3>Pièces à forger</h3>
+		<p>Ce que les boss laissent devient ton équipement, du rang E au rang S. Même une défaite rapporte quelque chose.</p>
+		<p class="strip swords"><span><img src="/media/gear/sword_E.webp" width="224" height="224" alt="" loading="lazy">E</span><span><img src="/media/gear/sword_D.webp" width="224" height="224" alt="" loading="lazy">D</span><span><img src="/media/gear/sword_C.webp" width="224" height="224" alt="" loading="lazy">C</span><span><img src="/media/gear/sword_B.webp" width="224" height="224" alt="" loading="lazy">B</span><span><img src="/media/gear/sword_A.webp" width="224" height="224" alt="" loading="lazy">A</span><span><img src="/media/gear/sword_S.webp" width="224" height="224" alt="" loading="lazy">S</span></p>
+	</div>
+</section>
+
+<section class="install" id="install">
+	<canvas class="embers" aria-hidden="true"></canvas>
+	<div>
+		<h2 class="cut">Installer le jeu</h2>
+		<p>Boss Rusher n’est pas encore sur le Play Store. Tu le télécharges ici, et Android pose deux ou trois questions de plus.</p>
+		<p class="ways"><a class="cta big" href="https://github.com/CarteSim23/boss-rusher-site/releases/download/v0.17.0/Boss_Rusher-0.17.0.apk"><span>Télécharger pour Android</span></a></p>
+		<p class="small">Version 0.17.0 du 27 décembre 2026, environ 574 Mo. Téléphones Android uniquement.</p>
+		<ol>
+			<li>Ouvre cette page sur ton téléphone et télécharge le fichier, en Wi-Fi si tu peux.</li>
+			<li>Ouvre le fichier. Si Android refuse, autorise ton navigateur à installer des applications, puis reviens.</li>
+			<li>Joue. Quand une nouvelle version sort, le jeu va la chercher à l’ouverture.</li>
+		</ol>
+	</div>
+	<figure class="scan"><img src="/media/address.png" width="232" height="232" alt="Code à scanner : bossrusher.com" loading="lazy"><figcaption>Scanne-le pour ouvrir cette page sur ton téléphone</figcaption></figure>
+</section>
+
+<section class="questions" id="questions">
+	<h2 class="cut">Questions</h2>
+	<div>
+		<details><summary>C’est quel genre de jeu, exactement ?</summary><p>Un boss rush avec la progression d’un action RPG. Tu n’affrontes que des boss, et ce qu’ils laissent devient ton équipement. Ce n’est ni un roguelike ni un souls-like : une défaite n’est jamais perdue, tu gardes une part du butin.</p></details>
+		<details><summary>C’est vraiment gratuit ?</summary><p>Oui. Pas de publicité, et rien à acheter.</p></details>
+		<details><summary>Il faut être connecté ?</summary><p>Non. Tous les combats se jouent hors ligne et sans compte. Le compte est facultatif : il garde ta progression, la retrouve sur un autre téléphone et t’inscrit au classement du défi du jour.</p></details>
+		<details><summary>Ça existe sur iPhone ou PC ?</summary><p>Non, seulement sur les téléphones Android.</p></details>
+		<details><summary>Le jeu est terminé ?</summary><p>Les soixante-quatre boss sont là, mais cette version est encore un test. Un bouton « Debug » sur l’accueil permet d’affronter n’importe quel boss à n’importe quel niveau ; rien de ce qui s’y passe ne compte. Dis-nous quel boss est injuste, où tu t’es perdu et quand tu t’es ennuyé.</p></details>
+		<details><summary>Je peux le désinstaller et revenir plus tard ?</summary><p>Avec un compte, oui. Sans compte, ta progression part avec le jeu. Pour le mettre à jour, installe la nouvelle version par-dessus l’ancienne : tout reste.</p></details>
+		<details><summary>Que gardez-vous sur moi ?</summary><p>Sans compte, rien. Avec un compte : ton e-mail, ton pseudo, ta progression, quand et combien de temps tu joues, ce que tu penses des boss, le modèle de ton téléphone et la version du jeu. Les autres joueurs ne voient que ton pseudo et tes résultats dans les classements. Aucune publicité, rien n’est vendu ni partagé. <a href="/privacy.html?lang=fr">Toute la politique</a></p></details>
+	</div>
+</section>
+
+</main>
+<footer class="foot">
+	<a class="mark" href="/fr/"><img src="/images/emblem.png" width="56" height="56" alt=""><span>Boss Rusher</span></a>
+	<nav aria-label="Bas de page">
+		<a href="/fr/boss/">Les boss</a>
+		<a href="/fr/#install">Télécharger</a>
+		<a href="/rules.html?lang=fr">Règles</a>
+		<a href="/privacy.html?lang=fr">Confidentialité</a>
+		<a href="/delete-account.html?lang=fr">Supprimer ton compte</a>
+		<a href="mailto:contact@bossrusher.com">Nous écrire</a>
+	</nav>
+	<p>Ce site ne pose aucun cookie et ne mesure rien.</p>
+</footer>
+</body>
+</html>

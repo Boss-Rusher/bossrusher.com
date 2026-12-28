@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://bossrusher.com/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/bosses/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/bosses/threshold-warden/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/threshold-warden/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/veilleur-du-seuil/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/threshold-warden/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/bosses/ash-colossus/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/ash-colossus/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/colosse-des-cendres/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/ash-colossus/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/bosses/shale-oracle/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/shale-oracle/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/oracle-de-schiste/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/shale-oracle/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/bosses/sanctuary-sovereign/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/sanctuary-sovereign/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/souverain-du-sanctuaire/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/sanctuary-sovereign/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/boss/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/boss/veilleur-du-seuil/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/threshold-warden/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/veilleur-du-seuil/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/threshold-warden/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/boss/colosse-des-cendres/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/ash-colossus/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/colosse-des-cendres/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/ash-colossus/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/boss/oracle-de-schiste/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/shale-oracle/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/oracle-de-schiste/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/shale-oracle/"/>
+	</url>
+	<url>
+		<loc>https://bossrusher.com/fr/boss/souverain-du-sanctuaire/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://bossrusher.com/bosses/sanctuary-sovereign/"/>
+		<xhtml:link rel="alternate" hreflang="fr" href="https://bossrusher.com/fr/boss/souverain-du-sanctuaire/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://bossrusher.com/bosses/sanctuary-sovereign/"/>
+	</url>
+</urlset>

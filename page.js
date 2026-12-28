@@ -10,6 +10,8 @@ const other = document.getElementById("other-language");
 other.lang = language === "fr" ? "en" : "fr";
 other.href = "?lang=" + other.lang;
 other.textContent = language === "fr" ? "English" : "Français";
+// The pages that show the game have an address for each language.
+document.querySelector(".home a").href = language === "fr" ? "/fr/" : "/";
 // A language asked for is kept from one page to the next.
 if (asked) {
 	for (const link of document.querySelectorAll('a[href$=".html"]')) link.search = "?lang=" + language;

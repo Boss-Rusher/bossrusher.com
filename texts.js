@@ -3,29 +3,11 @@
 // read without a script); a script calls t("English words with {0}", value).
 
 const FR = {
-	// Download page.
-	"Four ruined worlds, one hunter, and guardians who hit hard. Your hero strikes alone; staying alive is up to you.": "Quatre mondes en ruine, un chasseur, et des gardiens qui frappent fort. Ton héros attaque tout seul ; rester en vie, c’est ton affaire.",
-	"Download for Android": "Télécharger pour Android",
-	"Download coming soon": "Téléchargement bientôt disponible",
-	"Version {0}, {1}, about {2} MB. Android phones only.": "Version {0} du {1}, environ {2} Mo. Téléphones Android uniquement.",
-	"Install it": "L’installer",
-	"The game is not on the Play Store: Android asks a few more questions.": "Le jeu n’est pas sur le Play Store : Android pose quelques questions de plus.",
-	"Open this page on your phone and download the file.": "Ouvre cette page sur ton téléphone et télécharge le fichier.",
-	"Open the file. If Android refuses, allow your browser to install apps, then come back.": "Ouvre le fichier. Si Android refuse, autorise ton navigateur à installer des applications, puis reviens.",
-	"For a new version, install it over the old one: your progress stays.": "Pour une nouvelle version, installe-la par-dessus l’ancienne : ta progression reste.",
-	"Do not uninstall the game without an account: the progress would go with it.": "Ne désinstalle pas le jeu sans avoir de compte : la progression partirait avec.",
-	"This copy is a test": "Cette version est un test",
-	"A “Debug” button on the home screen lets you fight any boss at any level. Nothing done there counts.": "Un bouton « Debug » sur l’accueil permet d’affronter n’importe quel boss à n’importe quel niveau. Rien de ce qui s’y passe ne compte.",
-	"Tell us which boss is unfair, where you were lost and when you were bored.": "Dis-nous quel boss est injuste, où tu t’es perdu et quand tu t’es ennuyé.",
-	"Your account and your data": "Ton compte et tes données",
-	"The account is optional. It keeps your progress online and brings it back on another phone.": "Le compte est facultatif. Il garde ta progression en ligne et la retrouve sur un autre téléphone.",
-	"What is kept: your email, your name in the game, your progress, when and how long you play, what you think of the bosses, the model of your phone and the version of the game. The other players only see your name and your results in the rankings. No advertising, nothing sold or shared.": "Ce qui est gardé : ton email, ton pseudo, ta progression, quand et combien de temps tu joues, ce que tu penses des boss, le modèle de ton téléphone et la version du jeu. Les autres joueurs ne voient que ton pseudo et tes résultats dans les classements. Aucune publicité, rien de vendu ni de partagé.",
+	// Pictures of the game.
 	"The Ash Colossus announces where it will strike": "Le Colosse des Cendres annonce où il va frapper",
 	"The Stag of the First Days": "Le Cerf des Premiers Jours",
 	"The Sovereign of the Sanctuary": "Le Souverain du Sanctuaire",
 	"The Faceless Pharaoh": "Le Pharaon sans Visage",
-	"Testers wanted": "Testeurs recherchés",
-	"Before the game comes out on the Play Store, about twenty players are needed for two weeks, a few minutes now and then.": "Avant que le jeu sorte sur le Play Store, il faut une vingtaine de joueurs pendant deux semaines, quelques minutes de temps en temps.",
 	// Testers of the Play Store version.
 	"Boss Rusher: become a tester": "Boss Rusher : devenir testeur",
 	"Become a tester": "Devenir testeur",
