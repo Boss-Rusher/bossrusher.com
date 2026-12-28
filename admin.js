@@ -12,7 +12,7 @@ let place = "players";
 let search = "";
 let sort = "seen"; // As admin_players takes it: seen, joined, visits, time, renown.
 let offset = 0;
-let version = ""; // The opinions of one version of the game, or of all of them.
+let version = ""; // The opinions and beginnings of one version of the game, or of all of them.
 let waiting = 0; // Daily runs set aside that nobody has judged yet.
 let reported = 0; // Names reported that nobody has looked at yet.
 let asked = 0; // Goes up at each search: a late answer to an older one is dropped.
@@ -168,7 +168,7 @@ function frame() {
 		show();
 	} }, label);
 	main.replaceChildren(
-		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("runs", runsLabel()), tab("names", namesLabel()), tab("figures", t("Figures")), tab("opinions", t("Opinions")),
+		el("div", { class: "bar" }, el("h1", {}, "Boss Rusher"), tab("players", t("Players")), tab("runs", runsLabel()), tab("names", namesLabel()), tab("figures", t("Figures")), tab("opinions", t("Opinions")), tab("beginnings", t("Beginnings")),
 			el("button", { type: "button", onclick: async () => {
 				await service.signOut();
 				gate();
@@ -177,7 +177,7 @@ function frame() {
 }
 
 function show() {
-	return { players: showPlayers, runs: showRuns, names: showNames, figures: showFigures, opinions: showOpinions }[place]();
+	return { players: showPlayers, runs: showRuns, names: showNames, figures: showFigures, opinions: showOpinions, beginnings: showBeginnings }[place]();
 }
 
 // Asks the service, then draws; a refusal takes the place of what was to come.
@@ -535,6 +535,10 @@ function showFigures() {
 
 // As the game's five buttons, from -2 to 2.
 const scores = [["− −", t("Very bad")], ["−", t("Bad")], ["− / +", t("So-so")], ["+", t("Good")], ["+ +", t("Very good")]];
+// The labels of the game (online/opinion_log.gd), what is wrong first.
+const tags = { too_hard: t("Too hard"), too_easy: t("Too easy"), unfair: t("Unfair"), too_long: t("Too long"), attacks_unseen: t("Attacks hard to see"),
+	breach_unseen: t("Open guard hard to see"), ugly: t("Ugly"), freeze: t("Freezes"), bug: t("Bug"), beautiful: t("Beautiful"), fun: t("Fun"), well_paced: t("Good rhythm") };
+const praise = ["beautiful", "fun", "well_paced"];
 const modes = { fight: t("Fight"), pilgrimage: t("Pilgrimage"), rush: "Boss Rush", daily: t("Daily challenge"), trial: t("Debug mode") };
 
 // An average, always with its sign: "+0.8", "−1.2".
@@ -557,28 +561,103 @@ function spread(counts) {
 	}));
 }
 
+const tagChip = (tag, count) => el("span", { class: praise.includes(tag) ? "chip fine" : "chip" }, (tags[tag] ?? tag) + (count ? " × " + number(count) : ""));
+
+// The most given labels first.
+const tagCounts = (counts) => el("div", { class: "chips" }, Object.entries(counts ?? {}).sort((a, b) => b[1] - a[1]).map(([tag, count]) => tagChip(tag, count)));
+
+// Of one version, or of all; one chosen in another tab may have nothing here.
+function versionChoice(versions, again) {
+	const choice = el("select", { onchange: () => {
+		version = choice.value;
+		again();
+	} }, el("option", { value: "" }, t("All versions")), [...new Set([...versions, ...(version ? [version] : [])])].map((one) => el("option", { value: one }, one || t("unknown"))));
+	choice.value = version;
+	return el("div", { class: "search" }, el("label", {}, t("Version"), choice));
+}
+
+const playerLink = (one) => el("td", {}, el("button", { type: "button", class: "link", onclick: () => openPlayer(one.user_id) }, one.name || t("No name yet")));
+const opinionCell = (score) => el("td", { class: "opinion" }, el("i", { class: "score" + (Number(score) + 2) }), scores[Number(score) + 2][0]);
+
 function showOpinions() {
 	draw("admin_opinions", { p_version: version }, (data) => {
-		const choice = el("select", { onchange: () => {
-			version = choice.value;
-			showOpinions();
-		} }, el("option", { value: "" }, t("All versions")), data.versions.map((one) => el("option", { value: one }, one || t("unknown"))));
-		choice.value = version;
 		const given = data.bosses.reduce((total, one) => total + Number(one.given), 0);
 		content.replaceChildren(
-			el("div", { class: "search" }, el("label", {}, t("Version"), choice)),
+			versionChoice(data.versions, showOpinions),
 			el("section", { class: "block" }, el("h2", {}, t("What players think of the bosses")),
 				el("p", {}, given === 1 ? t("1 opinion, the least liked boss first.") : t("{0} opinions, the least liked bosses first.", number(given))),
 				given ? [el("ul", { class: "legend" }, scores.map(([sign, label], index) => el("li", {}, el("i", { class: "score" + index }), `${sign}  ${label}`))),
-					table([t("Boss"), [t("Average")], t("Answers"), [t("Players")], [t("After a victory")], [t("After a defeat")]], data.bosses.map((one) => el("tr", {},
-						bossCell(one.boss), el("td", { class: "number strong" }, signed(one.average)), el("td", {}, spread(one.scores)), el("td", { class: "number" }, number(one.players)),
+					table([t("Boss"), [t("Average")], t("Answers"), t("Labels"), [t("Players")], [t("After a victory")], [t("After a defeat")]], data.bosses.map((one) => el("tr", {},
+						bossCell(one.boss), el("td", { class: "number strong" }, signed(one.average)), el("td", {}, spread(one.scores)), el("td", {}, tagCounts(one.tags)), el("td", { class: "number" }, number(one.players)),
 						el("td", { class: "number" }, signed(one.after_victory)), el("td", { class: "number" }, signed(one.after_defeat)))))] : null,
 				el("p", { class: "small" }, t("From −2 to +2, asked on the result of each fight. A player who fights the same boss often can answer often."))),
+			data.words?.length ? el("section", { class: "block" }, el("h2", {}, t("What they say")), table([t("Opinion"), t("Boss"), t("Labels and comment"), t("Player"), [t("Level")], t("Result"), t("Version"), t("When")], data.words.map((one) => el("tr", {},
+				opinionCell(one.score), bossCell(one.boss), el("td", { class: "words" }, el("div", { class: "chips" }, one.tags.map((tag) => tagChip(tag))), one.comment ? el("p", {}, one.comment) : null),
+				playerLink(one), el("td", { class: "number" }, number(one.level)), el("td", {}, one.won ? t("Victory") : t("Defeat")), el("td", {}, one.game_version || "—"),
+				el("td", { title: moment(one.given_at) }, ago(one.given_at)))))) : "",
 			data.last.length ? el("section", { class: "block" }, el("h2", {}, t("The latest answers")), table([t("Opinion"), t("Boss"), t("Player"), [t("Level")], t("Result"), t("Mode"), t("Class"), t("Version"), t("When")], data.last.map((one) => el("tr", {},
-				el("td", { class: "opinion" }, el("i", { class: "score" + (Number(one.score) + 2) }), scores[Number(one.score) + 2][0]), bossCell(one.boss),
-				el("td", {}, el("button", { type: "button", class: "link", onclick: () => openPlayer(one.user_id) }, one.name || t("No name yet"))),
+				opinionCell(one.score), bossCell(one.boss), playerLink(one),
 				el("td", { class: "number" }, number(one.level)), el("td", {}, one.won ? t("Victory") : t("Defeat")), el("td", {}, modes[one.mode] ?? one.mode),
 				el("td", {}, names.classes[one.class_id] ?? "—"), el("td", {}, one.game_version || "—"), el("td", { title: moment(one.given_at) }, ago(one.given_at)))))) : "");
+	});
+}
+
+// Beginnings ---------------------------------------------------------------------------
+
+// The steps the game measures (online/first_steps.gd), in the order they come. The fights
+// against the first boss follow, one after the other.
+const stepNames = { open: t("Opens the game"), prologue_move: t("Prologue: walk"), prologue_dodge: t("Prologue: dodge"), prologue_breach: t("Prologue: the open guard"), prologue_free: t("Prologue: the end of the fight"),
+	prologue_title: t("Prologue: the title"), tutorial_move: t("Tutorial: walk"), tutorial_range: t("Tutorial: range"), tutorial_dodge: t("Tutorial: dodge"), tutorial_combo: t("Tutorial: multiplier"),
+	tutorial_breach: t("Tutorial: the breach"), tutorial_decor: t("Tutorial: the clock"), tutorial_finish: t("Tutorial: the dummy") };
+const hows = { done: t("done"), timeout: t("passed by itself"), left: t("left"), won: t("Victory"), lost: t("Defeat"), "": "" };
+
+function median(values) {
+	const sorted = values.map(Number).sort((a, b) => a - b);
+	if (!sorted.length) return null;
+	const middle = sorted.length >> 1;
+	return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+const spell = (seconds) => (seconds === null ? "—" : seconds < 90 ? t("{0} s", number(Math.round(seconds))) : duration(seconds));
+const isFight = (step) => step.step.startsWith("fight_");
+const stepName = (step) => (isFight(step) ? t("Fight: {0}", bossName(step.step.slice(6))) : stepNames[step.step] ?? step.step);
+
+// A fight names its boss without the world, as the game does.
+function bossName(id) {
+	const key = Object.keys(names.bosses).find((one) => one.endsWith("/" + id));
+	return key ? names.bosses[key] : id;
+}
+
+function showBeginnings() {
+	draw("admin_beginnings", { p_version: version }, (data) => {
+		const all = data.beginnings;
+		const won = all.filter((one) => one.over);
+		const fights = all.map((one) => one.steps.filter(isFight));
+		const falls = fights.map((some) => some.filter((step) => step.how === "lost").length);
+		const steps = Object.keys(stepNames).map((step) => {
+			const seen = all.map((one) => one.steps.filter((each) => each.step === step)).filter((some) => some.length);
+			const told = seen.flat();
+			return { step, players: seen.length, time: median(told.map((each) => each.s)), alone: told.filter((each) => each.how === "timeout").length, left: told.filter((each) => each.how === "left").length,
+				last: all.filter((one) => !one.over && one.steps.at(-1).step === step).length };
+		}).filter((one) => one.players);
+		const fact = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
+		content.replaceChildren(
+			versionChoice(data.versions, showBeginnings),
+			el("section", { class: "block" }, el("h2", {}, t("How new players begin")),
+				all.length ? el("dl", { class: "facts" },
+					fact(t("Beginnings"), number(all.length)), fact(t("First boss beaten"), `${number(won.length)} (${Math.round(over(won.length, all.length) * 100)} %)`),
+					fact(t("Defeats before it, on average"), won.length ? over(all.reduce((total, one, index) => total + (one.over ? falls[index] : 0), 0), won.length).toLocaleString(language, { maximumFractionDigits: 1 }) : "—"),
+					fact(t("Won at the first try"), number(all.filter((one, index) => one.over && !falls[index]).length)),
+					fact(t("Stopped after a defeat"), number(all.filter((one) => !one.over && one.steps.at(-1).how === "lost").length))) : el("p", {}, t("Nothing yet."))),
+			steps.length ? el("section", { class: "block" }, el("h2", {}, t("Step by step")), table([t("Step"), [t("Players")], [t("Usual time")], [t("Passed by itself")], [t("Left")], [t("Not seen since")]], steps.map((one) => el("tr", {},
+				el("td", {}, stepNames[one.step]), el("td", { class: "number" }, number(one.players)), el("td", { class: "number" }, one.step === "open" ? "—" : spell(one.time)),
+				el("td", { class: "number" }, number(one.alone)), el("td", { class: "number" }, number(one.left)), el("td", { class: "number strong" }, number(one.last)))))) : "",
+			all.length ? el("section", { class: "block" }, el("h2", {}, t("One by one")), all.slice(0, 40).map((one) => el("details", {},
+				el("summary", {}, `${one.name || t("No name yet")} · ${ago(one.started_at)} · ${one.game_version || t("unknown")} · ${one.over ? t("First boss beaten") : t("last seen: {0}", stepName(one.steps.at(-1)))}`),
+				el("p", { class: "small" }, one.device || ""),
+				table([t("Step"), [t("Time")], t("Result")], one.steps.map((step) => el("tr", {}, el("td", {}, stepName(step)), el("td", { class: "number" }, step.step === "open" ? "—" : spell(Number(step.s))),
+					el("td", {}, (hows[step.how] ?? step.how) + (step.how === "lost" && step.left !== undefined ? ` (${t("boss at {0} %", step.left)})` : "")))))))) : "",
+			el("p", { class: "small" }, t("Only new players who make an account are counted, even later: those who give up before it are never heard. The last two hundred.")));
 	});
 }
 

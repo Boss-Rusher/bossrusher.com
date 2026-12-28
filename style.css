@@ -145,6 +145,10 @@ summary { cursor: pointer; min-height: 44px; display: flex; align-items: center;
 .spread i:first-child { border-radius: 4px 0 0 4px; } .spread i:last-child { border-radius: 0 4px 4px 0; } .spread i:only-child { border-radius: 4px; }
 .legend { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; padding: 0; margin: 0; list-style: none; color: var(--dim); font-size: 1rem; white-space: pre; }
 .legend i, .opinion i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: .5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; min-width: 250px; max-width: 420px; }
+.chip { border: 1px solid #8d4d40; border-radius: 6px; padding: .05rem .45rem; font-size: .95rem; white-space: nowrap; }
+.chip.fine { border-color: #338ced; }
+td.words { min-width: 260px; } td.words p { margin: .35rem 0 0; overflow-wrap: anywhere; }
 .opinion, .strong { white-space: nowrap; font-weight: 600; }
 .levels { display: flex; align-items: flex-end; gap: 4px; height: 72px; }
 .levels span { flex: 0 1 34px; display: grid; justify-items: center; align-content: end; font-size: .8rem; color: var(--dim); height: 100%; font-variant-numeric: tabular-nums; }
